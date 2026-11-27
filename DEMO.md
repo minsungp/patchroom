@@ -9,7 +9,7 @@ cd ~/Projects/patchroom && npm start          # → http://localhost:4317
 - Use two browser windows side by side, both dark:
   - **Left (Min, customer engineer):** `http://localhost:4317/?as=Min`
   - **Right (Junho, PayCo DevRel):** opens later from the room URL with `?as=Junho`
-- Open a third tab with `https://github.com/METHEZONE/patchroom-demo-shop/pulls`. Close any old Patchroom PRs first.
+- Open a third tab with `https://github.com/minsungp/patchroom-demo-shop/pulls`. Close any old Patchroom PRs first.
 - Record the screen with QuickTime (⌘⇧5 → *Record Entire Screen*), or use the backup recording below.
 - The run takes about 70 seconds: about 45 s of agent work, plus about 20 s of CI after approval. Keep the narration moving.
 

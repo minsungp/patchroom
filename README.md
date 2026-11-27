@@ -4,7 +4,7 @@
 
 ![Patchroom room: agent timeline, live diffs, two people steering](docs/steering.png)
 
-**Live result from the demo run:** [METHEZONE/patchroom-demo-shop#5](https://github.com/METHEZONE/patchroom-demo-shop/pull/5). The PayCo 2.0 migration across 6 files includes the test Junho asked for mid-run, approved in the room by Min, with GitHub Actions green. Real two-browser recording (no audio, 74 s): [`docs/demo-side-by-side.mp4`](docs/demo-side-by-side.mp4).
+**Live result from the demo run:** [METHEZONE/patchroom-demo-shop#5](https://github.com/minsungp/patchroom-demo-shop/pull/5). The PayCo 2.0 migration across 6 files includes the test Junho asked for mid-run, approved in the room by Min, with GitHub Actions green. Real two-browser recording (no audio, 74 s): [`docs/demo-side-by-side.mp4`](docs/demo-side-by-side.mp4).
 
 ![demo](docs/demo.gif)
 
@@ -39,7 +39,7 @@ API providers spend months on deprecation emails nobody reads. Their customers d
 - **Shared session, not a private chat.** The room is the single source of truth: an append-only event log streamed over SSE. A late joiner replays it and lands in the same state. Presence shows who is watching.
 - **Steering at step boundaries.** Messages queue (`queued` → `acknowledged` → `applied ✓`). Before each step, the agent drains the queue and asks the LLM how each message changes the plan. It replies in the room, addressing the person by name, and re-queues the files it will (re)touch. Later patches get every accepted instruction as a hard constraint.
 - **Proof, not vibes.** The agent bumps the SDK first, so tests go red. It patches until they pass and repairs itself from test output if they don't. A human approves before anything is pushed. The PR body credits who steered and who approved.
-- **Real artifacts.** It runs `git clone`, makes real file edits, runs `npm test`, and uses `gh pr create` and `gh pr checks`. Demo target: [METHEZONE/patchroom-demo-shop](https://github.com/METHEZONE/patchroom-demo-shop).
+- **Real artifacts.** It runs `git clone`, makes real file edits, runs `npm test`, and uses `gh pr create` and `gh pr checks`. Demo target: [METHEZONE/patchroom-demo-shop](https://github.com/minsungp/patchroom-demo-shop).
 
 The provider change is plain JSON ([`providers/payco/change.json`](providers/payco/change.json)). The demo uses **PayCo**, a fake Stripe-like SDK: `charges.create(amount_float)` becomes `payments.create({ amount_minor, currency })`, and `charge.status` becomes `payment.state`.
 
@@ -48,7 +48,7 @@ The provider change is plain JSON ([`providers/payco/change.json`](providers/pay
 Requirements: Node 20+, `gh` logged in (with push access to the target repo), and any OpenAI-compatible chat endpoint.
 
 ```bash
-git clone https://github.com/METHEZONE/patchroom && cd patchroom
+git clone https://github.com/minsungp/patchroom && cd patchroom
 npm start                                   # → http://localhost:4317
 ```
 

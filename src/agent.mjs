@@ -329,7 +329,7 @@ export async function runAgent(room, { workRoot } = {}) {
       roomUrl ? `\nReplay the room: ${roomUrl}` : '',
       '',
       '---',
-      '_Opened by [Patchroom](https://github.com/METHEZONE/patchroom) — multiplayer Dependabot for APIs._',
+      '_Opened by [Patchroom](https://github.com/minsungp/patchroom) — multiplayer Dependabot for APIs._',
     ].join('\n');
     const pr = await run('gh', ['pr', 'create', '--repo', repo, '--head', branch, '--base', room.repo.branch || 'main',
       '--title', `${change.provider} ${change.to}: migrate Charges → Payments`, '--body', body], { cwd: dir });
